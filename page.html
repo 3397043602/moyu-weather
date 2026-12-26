@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8ecdb">
+<meta name="referrer" content="no-referrer">
+<title>墨羽的天气手帐 · CasJac</title>
+<link rel="icon" href="data:,">
+<style>/*FONTS*/
+/*STYLE*/</style>
+</head>
+<body class="loading" data-scene="rain">
+<main id="stage" aria-label="墨羽的天气手帐">
+ <canvas id="art" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+ <canvas id="dial" role="img" aria-label="日期与天气"></canvas><canvas id="fade" aria-hidden="true"></canvas>
+</main>
+<div id="busy" role="status">墨羽的天气手帐</div>
+<nav id="dock" aria-label="画面控制">
+ <button class="tool" id="cycle" aria-label="暂停轮播" data-tip="暂停轮播">
+  <svg viewBox="0 0 24 24"><path class="play" d="M7 5.3 Q7 4 8.3 4.8 L19 11.2 Q20 12 19 12.8 L8.3 19.2 Q7 20 7 18.7Z"/><path class="pause" d="M8 5v14M16 5v14" stroke-width="3.4"/></svg>
+ </button>
+ <span class="rule"></span>
+ <div class="thumbs"><!--THUMBS--></div>
+ <span class="rule"></span>
+ <button class="tool" id="settings" aria-label="设置" data-tip="设置" aria-expanded="false" aria-controls="panel">
+ <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+ <button class="tool" id="full" aria-label="全屏" data-tip="全屏">
+ <svg viewBox="0 0 24 24"><path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="shrink" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
+</nav>
+<div id="shade" hidden></div>
+<aside id="panel" role="dialog" aria-labelledby="title" aria-modal="true" hidden>
+ <header>
+ <canvas id="vignette" width="128" height="128" aria-hidden="true"></canvas>
+ <div><h1 id="title">墨羽的天气手帐</h1><p id="subtitle">隔窗听雨</p></div>
+ <button id="close" class="tool" aria-label="关闭设置"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ </header>
+ <section>
+ <div class="line"><h2>跟随城市</h2><button id="offline" class="link" hidden>切回离线</button></div>
+ <form id="search" class="line"><input id="city" type="search" placeholder="输入城市或拼音" aria-label="城市名" autocomplete="off" maxlength="60" required><button class="action" type="submit">查找</button></form>
+ <div id="choices" class="line" hidden><select id="results" aria-label="选择地区"></select><button id="use" class="action">启用天气</button></div>
+ <p id="status" role="status" aria-live="polite">离线演示中，气温为示例值。</p>
+ </section>
+ <section class="controls">
+ <div class="line"><label for="clock">显示时钟</label><input type="checkbox" id="clock" role="switch"></div>
+ <div class="line" id="hourrow"><label for="twelve">时间格式</label><select id="twelve"><option value="24">24 小时</option><option value="12">12 小时</option></select></div>
+ <div class="line"><label for="level">动效强度</label><div class="slider"><input id="level" type="range" min="0" max="100" step="5"><output for="level" id="percent"></output></div></div>
+ <div class="line"><label for="speed">轮播间隔</label><select id="speed"><option value="15">15 秒</option><option value="30">30 秒</option><option value="60">1 分钟</option><option value="300">5 分钟</option></select></div>
+ </section>
+ <footer>天气由 <a target="_blank" rel="noopener noreferrer" href="https://open-meteo.com/">Open-Meteo</a> 提供 · 仅在查询或启用后联网<br>时钟使用设备时间，天气按所选城市更新。</footer>
+</aside>
+<div id="hint" role="status" hidden></div>
+<script>
+/*IMAGES*/
+/*DESIGN*/
+/*FX*/
+/*APP*/
+</script>
+<!--LICENCES-->
+</body></html>
